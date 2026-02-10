@@ -1,6 +1,8 @@
 package com.example.ex09;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 
 
@@ -19,6 +21,19 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         eTNumText = findViewById(R.id.eTNumText);
+    }
+    public void clicked (View view){
+        String input = eTNumText.getText().toString();
+        if (!input.isEmpty()){
+            int num = Integer.parseInt(input);
+            Button btn = (Button) view;
+            if (num % 7 == 0) {
+                btn.setText("BOOM!");
+            }else {
+                btn.setText(String.valueOf(num));
+            }
+            eTNumText.setText();
+        }
 
 
     }
